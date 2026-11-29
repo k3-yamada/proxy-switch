@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="options.css">
+<title>ProxySwitch 設定</title>
+</head>
+<body>
+<h1>プロキシ切替 ProxySwitch — 設定</h1>
+
+<div class="layout">
+  <aside>
+    <div class="row between">
+      <h2>プロファイル</h2>
+      <button id="newBtn" type="button">＋ 新規</button>
+    </div>
+    <div id="profileList"></div>
+    <p id="noProfiles" class="sub" hidden>プロファイルがありません。</p>
+
+    <h2>死活チェック</h2>
+    <label>テスト URL
+      <input id="testUrl" type="url" placeholder="https://example.com/">
+    </label>
+    <p class="sub">チェックは、対象プロファイルを一時的に適用してテスト URL へアクセスし、到達できたかと応答時間を測ります。チェック中はブラウザ全体のプロキシが一時的に切り替わります。</p>
+    <button id="checkAllBtn" type="button">すべてチェック</button>
+    <div id="healthList"></div>
+
+    <h2>入出力</h2>
+    <label class="check">
+      <input id="includePasswords" type="checkbox"> エクスポートにパスワードを含める
+    </label>
+    <div class="row">
+      <button id="exportBtn" type="button">エクスポート</button>
+      <button id="importBtn" type="button">インポート</button>
+    </div>
+    <textarea id="ioText" rows="7" placeholder="エクスポート結果がここに出ます。インポートする場合は JSON を貼り付けて「インポート」を押してください。"></textarea>
+    <div id="ioMessage" class="message" hidden></div>
+  </aside>
+
+  <main>
+    <h2 id="formTitle">プロファイルの編集</h2>
+    <div id="formErrors" class="errors" hidden></div>
+    <form id="profileForm">
+      <label>名前 (必須)
+        <input id="fName" type="text" maxlength="60" placeholder="例: 社内プロキシ">
+      </label>
+      <label>種類
+        <select id="fType">
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+          <option value="socks5">SOCKS5</option>
+          <option value="socks4">SOCKS4</option>
+          <option value="pac_url">PAC (URL)</option>
+          <option value="pac_script">PAC (スクリプト)</option>
+          <option value="direct">直接接続</option>
+        </select>
+      </label>
+
+      <div id="fixedFields">
+        <label>ホスト
+          <input id="fHost" type="text" placeholder="proxy.example.com">
+        </label>
+        <label>ポート
+          <input id="fPort" type="number" placeholder="8080">
+        </label>
+        <label>ユーザー名 (認証を使う場合)
+          <input id="fUsername" type="text" autocomplete="off">
+        </label>
+        <label>パスワード (認証を使う場合)
+          <input id="fPassword" type="password" autocomplete="new-password">
+        </label>
+        <label>バイパスリスト (プロキシを通さないホスト、1行に1件)
+          <textarea id="fBypass" rows="4" placeholder="localhost&#10;*.internal.example.com&#10;192.168.0.0/16&#10;&lt;local&gt;"></textarea>
+        </label>
+        <p class="sub">書式: ホスト名、`*.example.com` のようなワイルドカード、`192.168.0.0/16` のような CIDR、ポート付き (例: example.com:8080)、`&lt;local&gt;` が使えます。</p>
+      </div>
+
+      <div id="pacUrlFields" hidden>
+        <label>PAC の URL
+          <input id="fPacUrl" type="url" placeholder="https://example.com/proxy.pac">
+        </label>
+      </div>
+
+      <div id="pacScriptFields" hidden>
+        <label>PAC スクリプト
+          <textarea id="fPacScript" rows="10" spellcheck="false" placeholder="function FindProxyForURL(url, host) {&#10;  return &quot;DIRECT&quot;;&#10;}"></textarea>
+        </label>
+        <div class="row">
+          <input id="previewUrl" type="url" placeholder="テスト URL (例: https://example.com/)">
+          <button id="previewBtn" type="button">解決をプレビュー</button>
+        </div>
+        <div id="previewResult" class="preview" hidden></div>
+        <p class="sub">プレビューはブラウザ内のサンドボックスで FindProxyForURL を実行した近似です。dnsResolve は IP リテラル以外を解決しないため、DNS に依存する判定は実際の結果と異なる場合があります。</p>
+      </div>
+
+      <div class="row">
+        <button id="saveBtn" type="submit">保存</button>
+        <button id="applyBtn" type="button">保存して適用</button>
+        <button id="deleteBtn" type="button" class="danger">削除</button>
+        <button id="checkBtn" type="button">このプロファイルをチェック</button>
+      </div>
+      <div id="formMessage" class="message" hidden></div>
+    </form>
+  </main>
+</div>
+
+<iframe id="pacSandbox" src="pac-sandbox.html" hidden></iframe>
+
+<script src="lib.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

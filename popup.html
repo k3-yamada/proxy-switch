@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<title>ProxySwitch</title>
+</head>
+<body>
+<header>
+  <h1>プロキシ切替 ProxySwitch</h1>
+</header>
+
+<section id="currentBox">
+  <div class="label">現在の設定</div>
+  <div id="currentName">読み込み中…</div>
+  <div id="currentDetail" class="sub"></div>
+</section>
+
+<div id="message" class="message" hidden></div>
+
+<section>
+  <div class="label">プロファイル</div>
+  <div id="list"></div>
+  <p id="emptyNote" class="sub" hidden>プロファイルがありません。設定ページで追加してください。</p>
+</section>
+
+<footer>
+  <button id="clearBtn" type="button">システム既定に戻す</button>
+  <button id="optionsBtn" type="button">設定ページを開く</button>
+</footer>
+
+<script src="lib.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
